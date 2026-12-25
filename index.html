@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập HK1 Vật Lí 12 — THPT Củ Chi (2026–2027)</title>
+  <style>
+    :root {
+      --bg-page: #FAFAFA;
+      --bg-card: #FFFFFF;
+      --text-main: #1F2937;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --accent: #1E3A8A;
+      --accent-hover: #172554;
+      --ok-text: #166534;
+      --ok-bg: #F0FDF4;
+      --ok-border: #BBF7D0;
+      --err-text: #991B1B;
+      --err-bg: #FEF2F2;
+      --err-border: #FECACA;
+      --warn-text: #92400E;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Inter", sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header & Tabs */
+    header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      width: 100%;
+    }
+
+    .header-top {
+      padding: 1rem 0 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .site-title {
+      font-family: Georgia, "Noto Serif", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #111827;
+      letter-spacing: 0.01em;
+    }
+
+    .site-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    nav.tabs {
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      border-top: 1px solid #F3F4F6;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0.75rem 0.1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .tab-btn:hover { color: var(--text-main); }
+
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Main Layout */
+    main {
+      flex: 1;
+      padding: 1.5rem 0 2.5rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr 290px;
+      }
+    }
+
+    /* Question Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .card { padding: 2rem; }
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .q-meta strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .q-stem {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #111827;
+      margin-bottom: 1.35rem;
+      line-height: 1.65;
+    }
+
+    /* Part I Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.85rem 1rem;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background-color: #F8FAFC;
+    }
+
+    .opt-key {
+      font-weight: 600;
+      color: var(--text-muted);
+      min-width: 1.25rem;
+    }
+
+    .opt-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+      text-decoration: line-through;
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    .opt-btn.wrong .opt-key { color: var(--err-text); }
+
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      cursor: default;
+    }
+
+    .opt-btn.correct .opt-key { color: var(--ok-text); }
+
+    /* Part II True/False Table */
+    .tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .tf-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .tf-row:last-child { border-bottom: none; }
+
+    @media (min-width: 640px) {
+      .tf-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+    }
+
+    .tf-row.row-ok { background: var(--ok-bg); }
+    .tf-row.row-err { background: var(--err-bg); }
+
+    .tf-text {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      flex: 1;
+    }
+
+    .tf-msg {
+      font-size: 0.82rem;
+      color: var(--err-text);
+      margin-top: 0.25rem;
+      font-weight: 500;
+    }
+
+    .tf-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .tf-btn {
+      padding: 0.4rem 0.95rem;
+      border-radius: 4px;
+      border: 1px solid #D1D5DB;
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tf-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .tf-btn.selected-ok {
+      background: var(--ok-text);
+      border-color: var(--ok-text);
+      color: #FFFFFF;
+    }
+
+    .tf-btn.selected-err {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    /* Part III Short Answer */
+    .sa-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .sa-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 0.7rem 0.9rem;
+      font-size: 1rem;
+      border: 1px solid #D1D5DB;
+      border-radius: 4px;
+      color: var(--text-main);
+      background: var(--bg-card);
+    }
+
+    .sa-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 0.6rem 1.1rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover:not(:disabled) { background: #F3F4F6; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .btn-link:hover { color: var(--accent); }
+
+    /* Feedback Box */
+    .feedback {
+      margin-top: 1.25rem;
+      padding: 0.8rem 1rem;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+      display: none;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .feedback.show { display: flex; }
+    .feedback.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .feedback.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+    .feedback.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+
+    /* Card Footer Nav */
+    .card-footer {
+      margin-top: 1.75rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.25rem;
+      position: sticky;
+      top: 118px;
+    }
+
+    .sidebar-title {
+      font-family: Georgia, "Noto Serif", serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      color: #111827;
+    }
+
+    .stats {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding-bottom: 0.9rem;
+      margin-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats strong { color: var(--text-main); font-weight: 600; }
+
+    .grid-map {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.35rem;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .map-btn {
+      height: 32px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .map-btn:hover { border-color: var(--accent); }
+    .map-btn.active { border: 2px solid var(--accent); font-weight: 700; }
+    .map-btn.st-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .map-btn.st-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .map-btn.st-err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      color: var(--text-main);
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .sidebar-footer {
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="site-title">TRƯỜNG THPT CỦ CHI — TỔ VẬT LÍ</div>
+          <div class="site-subtitle">Đề cương ôn tập cuối học kì 1 — Khối 12 (2026–2027)</div>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="Danh mục câu hỏi">
+        <button type="button" class="tab-btn active" data-tab="p1">Phần I: Trắc nghiệm (100 câu)</button>
+        <button type="button" class="tab-btn" data-tab="p2">Phần II: Đúng / Sai (16 câu)</button>
+        <button type="button" class="tab-btn" data-tab="p3">Phần III: Trả lời ngắn (29 câu)</button>
+        <button type="button" class="tab-btn" data-tab="wrong" id="tab-wrong-label">Ôn câu hay sai (0)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="layout">
+        <!-- Main Question Column -->
+        <section class="card" aria-live="polite">
+          <div class="q-meta">
+            <strong id="meta-part">Phần I: Trắc nghiệm</strong>
+            <span id="meta-counter">Câu 1 / 100</span>
+          </div>
+
+          <div id="question-area"></div>
+
+          <div id="feedback-box" class="feedback" role="status">
+            <span id="feedback-text"></span>
+            <button type="button" class="btn-link" id="btn-retry-inline">Làm lại câu này</button>
+          </div>
+
+          <div class="card-footer">
+            <button type="button" class="btn" id="btn-prev">Câu trước</button>
+            <button type="button" class="btn-link" id="btn-show-ans">Xem đáp án</button>
+            <button type="button" class="btn btn-primary" id="btn-next">Câu tiếp</button>
+          </div>
+        </section>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <div class="sidebar-title">Tiến độ ôn tập</div>
+          <div class="stats">
+            <div>Đã hoàn thành: <strong id="stat-done">0 / 145</strong></div>
+            <div>Trả lời đúng lần đầu: <strong id="stat-first">0</strong></div>
+            <div>Số câu cần ôn: <strong id="stat-wrong">0</strong></div>
+          </div>
+
+          <div class="grid-map" id="question-map" aria-label="Chọn nhanh câu hỏi"></div>
+
+          <div class="sidebar-footer">
+            <button type="button" class="btn-link" id="btn-reset-all">Đặt lại tiến độ</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ===================== DỮ LIỆU ĐỀ CƯƠNG =====================
+      var PART1 = [
+        { id: 1, q: "Phát biểu nào sau đây sai khi nói về mô hình động học phân tử?", opts: ["Vật chất được cấu tạo từ một số lượng rất lớn các phân tử.", "Các phân tử chuyển động nhiệt không ngừng.", "Các phân tử chuyển động nhiệt càng nhanh thì nhiệt độ của vật càng cao.", "Giữa các phân tử chỉ có lực tương tác hút."], ans: 3 },
+        { id: 2, q: "Vật chất ở thể rắn", opts: ["thì các phân tử chuyển động nhiệt hỗn loạn, không có vị trí cân bằng xác định.", "có thể tích xác định nhưng không có hình dạng xác định.", "có lực tương tác giữa các phân tử rất mạnh giữ cho các phân tử dao động quanh vị trí cân bằng cố định.", "có khoảng cách giữa các phân tử khá xa nhau."], ans: 2 },
+        { id: 3, q: "Vật chất ở thể khí", opts: ["thì các phân tử dao động quanh vị trí cân bằng xác định.", "không có thể tích và hình dạng xác định.", "có khoảng cách giữa các phân tử rất gần nhau.", "rất khó nén."], ans: 1 },
+        { id: 4, q: "Trong các tính chất sau, tính chất nào là của các phân tử chất rắn?", opts: ["Không có hình dạng cố định.", "Chiếm toàn bộ thể tích của bình chứa.", "Có lực tương tác phân tử lớn.", "Chuyển động hỗn loạn không ngừng."], ans: 2 },
+        { id: 5, q: "Chất nào sau đây có khả năng chuyển trực tiếp từ thể rắn sang thể hơi khi nó nhận nhiệt?", opts: ["Đá khô.", "Thanh sôcôla.", "Miếng sắt.", "Mảnh nhựa."], ans: 0 },
+        { id: 6, q: "Trong các đặc điểm sau đây, đặc điểm nào không phải là sự bay hơi?", opts: ["Xảy ra ở bất kì nhiệt độ nào của chất lỏng.", "Xảy ra trên mặt thoáng của chất lỏng.", "Không nhìn thấy được.", "Xảy ra ở nhiệt độ xác định của chất lỏng."], ans: 3 },
+        { id: 7, q: "Trong suốt thời gian sôi, nhiệt độ của chất lỏng", opts: ["tăng dần lên.", "giảm dần đi.", "khi tăng khi giảm.", "không thay đổi."], ans: 3 },
+        { id: 8, q: "Liên hệ giữa nhiệt độ theo thang Kelvin và nhiệt độ theo thang Celsius (khi làm tròn số) là", opts: ["T(K) = t(°C) + 273.", "T(K) = t(°C) − 273.", "T(K) = t(°C) / 273.", "T(K) = 273 · t(°C)."], ans: 0 },
+        { id: 9, q: "Trong thang nhiệt độ Celsius, hai điểm cố định (điểm chuẩn) quan trọng được xác định dựa trên trạng thái nào của nước ở áp suất khí quyển tiêu chuẩn?", opts: ["0°C là nhiệt độ thấp nhất có thể đạt được, 100°C là nhiệt độ sôi của nước.", "0°C là điểm ba của nước, 100°C là nhiệt độ sôi của nước.", "0°C là điểm đóng băng của nước tinh khiết, 100°C là nhiệt độ sôi của nước tinh khiết.", "273°C là điểm đóng băng của nước tinh khiết, 373°C là nhiệt độ sôi của nước tinh khiết."], ans: 2 },
+        { id: 10, q: "Nhiệt kế nào sau đây hoạt động dựa trên hiện tượng dãn nở vì nhiệt của chất lỏng?", opts: ["Nhiệt kế thủy ngân.", "Nhiệt kế kim loại.", "Nhiệt kế hồng ngoại.", "Nhiệt kế điện tử."], ans: 0 },
+        { id: 11, q: "Một bác sĩ đo được thân nhiệt của bệnh nhân là 100,4°F. Hỏi nhiệt độ này tương đương với bao nhiêu độ Celsius (°C)?", opts: ["38°C.", "37,4°C.", "40°C.", "36,4°C."], ans: 0 },
+        { id: 12, q: "Điểm sôi của Nitơ lỏng là 77 K. Giá trị này tương ứng với bao nhiêu độ Celsius?", opts: ["−196°C.", "77°C.", "350°C.", "196°C."], ans: 0 },
+        { id: 13, q: "Nhiệt độ cơ thể người là 37°C trong thang Kelvin là bao nhiêu K?", opts: ["37 K.", "236 K.", "310 K.", "−236 K."], ans: 2 },
+        { id: 14, q: "Nếu hai vật có nhiệt độ khác nhau đặt tiếp xúc nhau thì xảy ra quá trình truyền nhiệt và:", opts: ["Quá trình truyền nhiệt dừng lại khi hai vật đạt trạng thái cân bằng nhiệt.", "Quá trình truyền nhiệt dừng lại khi nhiệt độ một vật đạt 0°C.", "Quá trình truyền nhiệt dừng lại khi nhiệt năng hai vật như nhau.", "Quá trình truyền nhiệt dừng lại khi nhiệt dung riêng hai vật như nhau."], ans: 0 },
+        { id: 15, q: "Công thức nào sau đây mô tả đúng nguyên lí I của NĐLH?", opts: ["ΔU = A − Q.", "ΔU = Q − A.", "A = ΔU − Q.", "ΔU = A + Q."], ans: 3 },
+        { id: 16, q: "Quy ước về dấu nào sau đây đúng với công thức ΔU = A + Q của nguyên lí I NĐLH?", opts: ["Vật nhận công: A < 0; vật nhận nhiệt: Q < 0.", "Vật nhận công: A > 0; vật nhận nhiệt: Q > 0.", "Vật thực hiện công: A < 0; vật truyền nhiệt: Q > 0.", "Vật thực hiện công: A > 0; vật truyền nhiệt: Q < 0."], ans: 1 },
+        { id: 17, q: "Một khối khí lý tưởng nhận được một nhiệt lượng là 250 J và đồng thời sinh công 80 J, độ biến thiên nội năng là:", opts: ["ΔU = 170 J.", "ΔU = −170 J.", "ΔU = 330 J.", "ΔU = −330 J."], ans: 0 },
+        { id: 18, q: "Trong một quá trình, nội năng của một hệ tăng thêm 400 J, nếu hệ này nhận một công 120 J thì nhiệt lượng mà hệ trao đổi là bao nhiêu?", opts: ["Q = 520 J (hệ nhận nhiệt).", "Q = −280 J (hệ tỏa nhiệt).", "Q = 280 J (hệ nhận nhiệt).", "Q = −520 J (hệ tỏa nhiệt)."], ans: 2 },
+        { id: 19, q: "Nội năng của vật phụ thuộc vào", opts: ["nhiệt độ và thể tích của vật.", "khối lượng và nhiệt độ của vật.", "khối lượng và thể tích của vật.", "khối lượng của vật."], ans: 0 },
+        { id: 20, q: "Nhiệt lượng của vật bằng 0 khi", opts: ["vật truyền nhiệt.", "vật nhận nhiệt.", "vật không trao đổi nhiệt.", "vật trao đổi nhiệt."], ans: 2 },
+        { id: 21, q: "Nội năng của một vật là", opts: ["tổng động năng và thế năng của vật.", "tổng động năng và thế năng của các phân tử cấu tạo nên vật.", "tổng nhiệt lượng và cơ năng mà vật nhận được trong quá trình truyền nhiệt và thực hiện công.", "nhiệt lượng vật nhận được trong quá trình truyền nhiệt."], ans: 1 },
+        { id: 22, q: "Nội năng của một vật xác định không đổi khi", opts: ["nhiệt độ và thể tích của vật không đổi.", "nhiệt độ của vật thay đổi.", "vật truyền năng lượng nhiệt cho vật khác.", "thể tích của vật thay đổi."], ans: 0 },
+        { id: 23, q: "Nhiệt năng và nội năng khác nhau ở chỗ?", opts: ["Nội năng của vật có động năng phân tử còn nhiệt năng thì không.", "Nhiệt năng của vật có thế năng phân tử còn nội năng thì không.", "Nội năng của vật có thế năng phân tử còn nhiệt năng thì không.", "Nhiệt năng của vật có động năng phân tử còn nội năng thì không."], ans: 2 },
+        { id: 24, q: "Đơn vị của nhiệt dung riêng của vật là:", opts: ["J/kg.", "kg/J.", "J/(kg·K).", "kg/(J·K)."], ans: 2 },
+        { id: 25, q: "Khi một hệ chuyển từ trạng thái A sang trạng thái B, nó được cấp nhiệt lượng 500 J và thực hiện một công 200 J. Điều gì xảy ra với nội năng của hệ?", opts: ["Nội năng của hệ tăng 300 J.", "Nội năng của hệ tăng 700 J.", "Nội năng của hệ giảm 300 J.", "Nội năng của hệ giảm 700 J."], ans: 0 },
+        { id: 26, q: "Người ta truyền cho khí trong xilanh nhiệt lượng 100 J. Khí nở ra thực hiện công 70 J đẩy pit-tông lên. Độ biến thiên nội năng của khí là", opts: ["20 J.", "30 J.", "40 J.", "50 J."], ans: 1 },
+        { id: 27, q: "Với 100 g chì được truyền nhiệt lượng 260 J, thì tăng nhiệt độ từ 15°C đến 35°C. Tính nhiệt dung riêng của chì.", opts: ["130 J/(kg·K).", "26 J/(kg·K).", "130 kJ/(kg·K).", "260 kJ/(kg·K)."], ans: 0 },
+        { id: 28, q: "Biết nhiệt dung riêng của nước xấp xỉ là 4,18·10<sup>3</sup> J/(kg·K). Nhiệt lượng cần cung cấp cho 1 kg nước ở 20°C đến khi nước sôi 100°C là?", opts: ["8·10<sup>4</sup> J.", "10·10<sup>4</sup> J.", "33,44·10<sup>4</sup> J.", "32·10<sup>3</sup> J."], ans: 2 },
+        { id: 29, q: "Nhiệt nóng chảy riêng của một chất rắn được định nghĩa là", opts: ["Nhiệt lượng cần thiết để tăng nhiệt độ của 1 kg chất đó lên thêm 1 K.", "Nhiệt lượng cần cung cấp để làm nóng chảy hoàn toàn 1 kg chất rắn ở nhiệt độ nóng chảy mà không làm thay đổi nhiệt độ.", "Nhiệt lượng tỏa ra khi 1 kg chất lỏng hóa hơi hoàn toàn mà không làm thay đổi nhiệt độ.", "Công mà chất rắn thực hiện trong quá trình nóng chảy."], ans: 1 },
+        { id: 30, q: "Nhiệt nóng chảy riêng của đồng là 1,8·10<sup>5</sup> J/kg có ý nghĩa gì?", opts: ["Khối đồng sẽ toả ra nhiệt lượng 1,8·10<sup>5</sup> J khi nóng chảy hoàn toàn.", "Mỗi kilôgam đồng cần thu nhiệt lượng 1,8·10<sup>5</sup> J để hoá lỏng hoàn toàn ở nhiệt độ nóng chảy.", "Khối đồng cần thu nhiệt lượng 1,8·10<sup>5</sup> J để hoá lỏng.", "Mỗi kilôgam đồng toả ra nhiệt lượng 1,8·10<sup>5</sup> J khi hoá lỏng hoàn toàn."], ans: 1 },
+        { id: 31, q: "Gọi Q là nhiệt lượng cần thiết để làm một lượng chất có khối lượng m chuyển hoàn toàn từ thể rắn sang thể lỏng ở nhiệt độ nóng chảy. Công thức xác định nhiệt nóng chảy riêng của chất này là", opts: ["Q/m.", "2Q/m.", "m/Q.", "m/(2Q)."], ans: 0 },
+        { id: 32, q: "Biết nhiệt nóng chảy riêng của nước đá là λ = 3,4·10<sup>5</sup> J/kg. Nhiệt lượng Q cần cung cấp để làm nóng chảy hết 100 g nước đá ở 0°C bằng", opts: ["0,34·10<sup>3</sup> J.", "340·10<sup>5</sup> J.", "34·10<sup>7</sup> J.", "34·10<sup>3</sup> J."], ans: 3 },
+        { id: 33, q: "Biết nhiệt hóa hơi riêng của nước là L = 2,3·10<sup>6</sup> J/kg. Nhiệt lượng cần cung cấp để làm bay hơi hoàn toàn 100 g nước ở 100°C là", opts: ["23·10<sup>6</sup> J.", "2,3·10<sup>5</sup> J.", "2,3·10<sup>6</sup> J.", "2300 J."], ans: 1 },
+        { id: 34, q: "Bạn A muốn đun sôi 1,5 lít nước bằng bếp gas. Do sơ suất nên bạn quên không tắt bếp khi nước sôi. Biết nhiệt hóa hơi riêng của nước là 2,3·10<sup>6</sup> J/kg và khối lượng riêng của nước là 10<sup>3</sup> kg/m<sup>3</sup>. Nhiệt lượng đã làm hóa hơi 1,5 lít nước trong ấm bằng", opts: ["3,45·10<sup>6</sup> J.", "1,5·10<sup>6</sup> J.", "2,3·10<sup>6</sup> J.", "1,53·10<sup>6</sup> J."], ans: 0 },
+        { id: 35, q: "Cần một nhiệt lượng Q = 1,15·10<sup>6</sup> J để làm bay hơi hoàn toàn một lượng chất lỏng đang sôi. Nếu nhiệt hóa hơi riêng của chất lỏng đó là L = 2,3·10<sup>6</sup> J/kg thì khối lượng chất lỏng là bao nhiêu?", opts: ["2 kg.", "500 g.", "50 g.", "5 kg."], ans: 1 },
+        { id: 36, q: "Cho biết nước đá có λ = 3,4·10<sup>5</sup> J/kg và c = 2,09·10<sup>3</sup> J/(kg·K). Để làm nóng chảy cục nước đá 50 g đang ở −20°C, dùng nguồn điện công suất 1000 W. Bỏ qua trao đổi nhiệt, thời gian tan hoàn toàn xấp xỉ là:", opts: ["36 s.", "1900 s.", "19 s.", "29 s."], ans: 2 },
+        { id: 37, q: "Cho biết nước đá có λ = 3,4·10<sup>5</sup> J/kg và c = 2,09·10<sup>3</sup> J/(kg·K). Nhiệt lượng cần cung cấp để làm nóng chảy cục nước đá 50 g đang ở −20°C xấp xỉ bằng", opts: ["36 kJ.", "190 kJ.", "19 kJ.", "1,9 kJ."], ans: 2 },
+        { id: 38, q: "Thả 30 g nước đá ở 0°C vào cốc chứa 0,2 kg nước ở 20°C. Biết c = 4200 J/(kg·K), λ = 334 kJ/kg. Nhiệt độ cuối của cốc nước xấp xỉ bằng", opts: ["0°C.", "5°C.", "7°C.", "10°C."], ans: 2 },
+        { id: 39, q: "Tính chất nào sau đây không phải là tính chất của chất ở thể khí?", opts: ["Có hình dạng và thể tích riêng.", "Có các phân tử chuyển động hoàn toàn hỗn độn.", "Có thể nén được dễ dàng.", "Có lực tương tác phân tử nhỏ hơn ở thể rắn và thể lỏng."], ans: 0 },
+        { id: 40, q: "Phát biểu nào sau đây là sai khi nói về chất khí?", opts: ["Lực tương tác giữa các nguyên tử, phân tử rất yếu.", "Các phân tử khí ở rất gần nhau.", "Chất khí không có hình dạng và thể tích riêng.", "Chất khí luôn chiếm toàn bộ thể tích bình chứa và dễ nén."], ans: 1 },
+        { id: 41, q: "Tính chất nào sau đây không phải là tính chất của chất khí?", opts: ["Các phân tử chuyển động hỗn loạn xung quanh các vị trí cân bằng cố định.", "Chất khí có tính bành trướng, luôn chiếm toàn bộ thể tích bình chứa.", "Chất khí dễ nén hơn chất lỏng và chất rắn.", "Các phân tử chuyển động hỗn loạn và không ngừng."], ans: 0 },
+        { id: 42, q: "Tại sao săm xe đạp sau khi bơm căng, vặn van chặt nhưng để lâu ngày vẫn bị xẹp?", opts: ["Vì không khí nguội dần co lại.", "Vì cao su tự co lại.", "Vì giữa các phân tử cao su có khoảng cách nên các phân tử không khí thoát ra ngoài.", "Vì cao su đẩy các phân tử không khí lại gần nhau."], ans: 2 },
+        { id: 43, q: "Chất khí gây áp suất lên thành bình chứa là do", opts: ["Nhiệt độ.", "Va chạm.", "Khối lượng hạt.", "Thể tích."], ans: 1 },
+        { id: 44, q: "Chất khí dễ nén vì:", opts: ["Các phân tử khí chuyển động hỗn loạn không ngừng.", "Lực hút giữa các phân tử rất yếu.", "Các phân tử ở cách xa nhau.", "Các phân tử bay tự do về mọi phía."], ans: 2 },
+        { id: 45, q: "Có bao nhiêu phân tử Oxygen (O<sub>2</sub>) trong 1 gam khí Oxygen?", opts: ["6,022·10<sup>23</sup>.", "1,882·10<sup>22</sup>.", "2,82·10<sup>22</sup>.", "2,82·10<sup>23</sup>."], ans: 1 },
+        { id: 46, q: "Hệ thức nào sau đây là của định luật Boyle?", opts: ["p<sub>1</sub>V<sub>2</sub> = p<sub>2</sub>V<sub>1</sub>.", "p/V = hằng số.", "pV = hằng số.", "V/p = hằng số."], ans: 2 },
+        { id: 47, q: "Trong thí nghiệm khảo sát quá trình đẳng nhiệt không có dụng cụ đo nào sau đây?", opts: ["Áp kế.", "Pit-tông và xi-lanh.", "Giá đỡ thí nghiệm.", "Cân."], ans: 3 },
+        { id: 48, q: "Trong quá trình đẳng nhiệt một lượng khí nhất định, mật độ phân tử khí trong một đơn vị thể tích", opts: ["chưa đủ dữ kiện để kết luận.", "tăng tỉ lệ thuận với áp suất.", "giảm tỉ lệ nghịch với áp suất.", "luôn không đổi."], ans: 1 },
+        { id: 49, q: "Trong hệ tọa độ (V, T), đường đẳng nhiệt là:", opts: ["Đường thẳng có phương qua O.", "Đường thẳng vuông góc trục V.", "Đường thẳng vuông góc trục T.", "Đường hypebol."], ans: 2 },
+        { id: 50, q: "Trong quá trình đẳng nhiệt của một khối khí lí tưởng xác định", opts: ["áp suất tăng khi thể tích tăng.", "áp suất không đổi.", "thể tích không đổi.", "áp suất tăng khi thể tích giảm."], ans: 3 },
+        { id: 51, q: "Để bơm đầy một khí cầu đến thể tích 100 m<sup>3</sup> có áp suất 0,1 atm ở nhiệt độ không đổi, người ta dùng các ống khí heli có thể tích 50 lít ở áp suất 100 atm. Số ống khí heli cần là", opts: ["1.", "2.", "3.", "4."], ans: 1 },
+        { id: 52, q: "Nén đẳng nhiệt một khối khí xác định từ 12 lít đến 3 lít thì áp suất tăng lên bao nhiêu lần?", opts: ["4.", "3.", "2.", "5."], ans: 0 },
+        { id: 53, q: "Trong quá trình đẳng áp của một lượng khí nhất định thì", opts: ["thể tích tỉ lệ nghịch với nhiệt độ tuyệt đối.", "thể tích tỉ lệ nghịch với áp suất.", "thể tích tỉ lệ thuận với nhiệt độ tuyệt đối.", "thể tích tỉ lệ thuận với áp suất."], ans: 2 },
+        { id: 54, q: "Nhiệt độ của một lượng khí tăng từ 250 K đến 500 K và áp suất không đổi thì thể tích của khí", opts: ["tăng lên gấp đôi.", "giảm đi một nửa.", "không đổi.", "tăng lên gấp bốn."], ans: 0 },
+        { id: 55, q: "Trên đồ thị p−T biểu diễn hai trạng thái (1) và (2) cùng khối lượng khí (đường nối (2) có độ dốc nhỏ hơn (1)). Thông tin đúng là:", opts: ["V<sub>1</sub> &gt; V<sub>2</sub>.", "V<sub>1</sub> &lt; V<sub>2</sub>.", "V<sub>1</sub> = V<sub>2</sub>.", "V<sub>1</sub> ≤ V<sub>2</sub>."], ans: 1 },
+        { id: 56, q: "Một bình chứa khí ở 27°C và 40 atm. Tính nhiệt độ (K) của khí khi áp suất giảm 10% (V = const).", opts: ["730 K.", "370 K.", "270 K.", "780 K."], ans: 2 },
+        { id: 57, q: "Cho một lượng khí lí tưởng dãn nở đẳng áp thì", opts: ["nhiệt độ giảm.", "nhiệt độ không đổi.", "thể tích tăng, tỉ lệ thuận với nhiệt độ tuyệt đối.", "thể tích tăng, tỉ lệ thuận với nhiệt độ Celsius."], ans: 2 },
+        { id: 58, q: "Công thức V/T = hằng số áp dụng cho quá trình biến đổi trạng thái nào của một khối khí xác định?", opts: ["Quá trình bất kì.", "Quá trình đẳng nhiệt.", "Quá trình đẳng tích.", "Quá trình đẳng áp."], ans: 3 },
+        { id: 59, q: "Trong quá trình nung nóng đẳng áp của một lượng khí nhất định thì khoảng cách trung bình giữa các phân tử khí", opts: ["tăng lên.", "giảm đi.", "không đổi.", "giảm tới nhỏ nhất rồi tăng lên."], ans: 0 },
+        { id: 60, q: "Trên đồ thị V−T biểu diễn hai trạng thái (1) và (2) của cùng một khối lượng khí (đường (1) dốc hơn (2)). Thông tin đúng là:", opts: ["p<sub>1</sub> &gt; p<sub>2</sub>.", "p<sub>1</sub> &lt; p<sub>2</sub>.", "p<sub>1</sub> = p<sub>2</sub>.", "p<sub>1</sub> ≥ p<sub>2</sub>."], ans: 1 },
+        { id: 61, q: "Ở 27°C thể tích một lượng khí là 6 lít. Ở 227°C khi áp suất không đổi, thể tích lượng khí bằng", opts: ["3,6 lít.", "20 lít.", "28,2 lít.", "10 lít."], ans: 3 },
+        { id: 62, q: "Một ống thủy tinh AB nằm ngang, đầu A kín, giọt Hg giam cột khí 18 cm ở 27°C. Hơ nóng đến 47°C, chiều dài cột khí bằng", opts: ["20 cm.", "31,3 cm.", "16,9 cm.", "19,2 cm."], ans: 3 },
+        { id: 63, q: "Quả bóng dung tích 4 lít bị xẹp. Bơm mỗi lần 40 cm<sup>3</sup> không khí ở 1 atm. Sau 20 lần bơm (T = const), áp suất khí trong bóng là", opts: ["1,25 atm.", "1,5 atm.", "0,2 atm.", "2,5 atm."], ans: 2 },
+        { id: 64, q: "Quả bóng da dung tích 1,25 lít, ban đầu có khí 10<sup>5</sup> Pa. Mỗi lần bơm 125 cm<sup>3</sup> khí ở 10<sup>5</sup> Pa (T = const). Sau 20 lần bơm, áp suất trong bóng bằng", opts: ["5·10<sup>5</sup> Pa.", "2,5·10<sup>5</sup> Pa.", "2·10<sup>5</sup> Pa.", "7,5·10<sup>5</sup> Pa."], ans: 0 },
+        { id: 65, q: "Nhiệt độ ngoài sân là 42°C, trong nhà là 27°C (p bằng nhau). Tỉ số khối lượng riêng của không khí trong nhà và ngoài sân bằng", opts: ["1,56.", "0,64.", "0,95.", "1,05."], ans: 3 },
+        { id: 66, q: "Quá trình đẳng tích là quá trình biến đổi", opts: ["trạng thái của một lượng khí nhất định khi thể tích không đổi.", "trạng thái khi nhiệt độ không đổi.", "trạng thái khi áp suất không đổi.", "khối lượng khi thể tích không đổi."], ans: 0 },
+        { id: 67, q: "Quá trình nào dưới đây có thể coi là quá trình đẳng tích?", opts: ["Săm xe đạp để ngoài nắng có thể bị nổ.", "Quả bóng bay bị vỡ khi bóp mạnh.", "Bọt khí nổi lên từ đáy hồ nước.", "Mở lọ nước hoa lan tỏa khắp phòng."], ans: 0 },
+        { id: 68, q: "Phương trình trạng thái khí lí tưởng cho biết mối liên hệ giữa", opts: ["nhiệt độ và áp suất.", "nhiệt độ và thể tích.", "thể tích và áp suất.", "nhiệt độ, thể tích và áp suất."], ans: 3 },
+        { id: 69, q: "Phương trình nào sau đây là phương trình trạng thái của khí lí tưởng?", opts: ["pV/T = hằng số.", "p<sub>1</sub>V<sub>2</sub>/T<sub>1</sub> = p<sub>2</sub>V<sub>1</sub>/T<sub>2</sub>.", "VT/p = hằng số.", "pT/V = hằng số."], ans: 0 },
+        { id: 70, q: "Trong hệ tọa độ (p, T), đường nào sau đây là đường đẳng tích?", opts: ["Đường hypebol.", "Đường thẳng kéo dài qua gốc tọa độ.", "Đường thẳng không đi qua gốc tọa độ.", "Đường thẳng cắt trục p."], ans: 1 },
+        { id: 71, q: "Quá trình nào sau đây có thể xem là quá trình đẳng tích?", opts: ["Đun nóng khí trong bình hở.", "Đun nóng khí trong bình đậy kín.", "Quả bóng phơi nắng căng to hơn.", "Đun nóng khí trong xilanh đẩy pittông."], ans: 1 },
+        { id: 72, q: "Ở T<sub>1</sub>, p<sub>1</sub>, khối lượng riêng khí là ρ<sub>1</sub>. Biểu thức tính ρ<sub>2</sub> ở T<sub>2</sub>, p<sub>2</sub> là", opts: ["ρ<sub>2</sub> = (p<sub>2</sub>T<sub>2</sub>)/(p<sub>1</sub>T<sub>1</sub>)·ρ<sub>1</sub>.", "ρ<sub>2</sub> = (p<sub>1</sub>T<sub>1</sub>)/(p<sub>2</sub>T<sub>2</sub>)·ρ<sub>1</sub>.", "ρ<sub>2</sub> = (p<sub>2</sub>T<sub>1</sub>)/(p<sub>1</sub>T<sub>2</sub>)·ρ<sub>1</sub>.", "ρ<sub>2</sub> = (p<sub>1</sub>T<sub>2</sub>)/(p<sub>2</sub>T<sub>1</sub>)·ρ<sub>1</sub>."], ans: 2 },
+        { id: 73, q: "Theo phương trình trạng thái khí lí tưởng, tích p·V của một khối lượng khí xác định", opts: ["không phụ thuộc nhiệt độ.", "tỉ lệ thuận với nhiệt độ tuyệt đối.", "tỉ lệ thuận với nhiệt độ Celsius.", "tỉ lệ nghịch với nhiệt độ tuyệt đối."], ans: 1 },
+        { id: 74, q: "Cùng một khối lượng khí đựng trong 3 bình kín V<sub>1</sub>, V<sub>2</sub>, V<sub>3</sub>. Trên đồ thị p−T đường V<sub>1</sub> dốc nhất, V<sub>3</sub> thấp nhất. Khẳng định đúng:", opts: ["V<sub>3</sub> &gt; V<sub>2</sub> &gt; V<sub>1</sub>.", "V<sub>3</sub> = V<sub>2</sub> = V<sub>1</sub>.", "V<sub>3</sub> &lt; V<sub>2</sub> &lt; V<sub>1</sub>.", "V<sub>3</sub> ≥ V<sub>2</sub> ≥ V<sub>1</sub>."], ans: 0 },
+        { id: 75, q: "Ở 0°C khí có áp suất p<sub>0</sub>. Để áp suất tăng lên 3p<sub>0</sub> (V = const) cần đun nóng lên đến", opts: ["273°C.", "546°C.", "819°C.", "1092°C."], ans: 1 },
+        { id: 76, q: "Hơi nước ở 100°C, 1 atm trong bình kín. Đun nóng đến 150°C thì áp suất bằng", opts: ["1,50 atm.", "1,13 atm.", "1,25 atm.", "1,37 atm."], ans: 1 },
+        { id: 77, q: "Đẳng tích, khí ban đầu ở 17°C, áp suất tăng từ 2 atm đến 8 atm thì nhiệt độ của nó tăng lên đến", opts: ["1143°C.", "1160°C.", "904°C.", "870°C."], ans: 3 },
+        { id: 78, q: "Bóng đèn dây tóc chứa khí trơ ở 27°C, 0,6 atm. Khi đèn sáng áp suất là 1 atm (V = const). Nhiệt độ khí khi sáng bằng", opts: ["500°C.", "227°C.", "450°C.", "380°C."], ans: 1 },
+        { id: 79, q: "Lốp ô tô ở 25°C. Khi chạy nhanh, áp suất tăng lên 1,084 lần. Nhiệt độ trong lốp lúc này xấp xỉ bằng", opts: ["50°C.", "27°C.", "23°C.", "30°C."], ans: 0 },
+        { id: 80, q: "Bơm chứa 100 cm<sup>3</sup> khí ở 27°C, 10<sup>5</sup> Pa. Nén còn 20 cm<sup>3</sup> và nhiệt độ tăng lên 327°C. Áp suất khí lúc này bằng", opts: ["7·10<sup>5</sup> Pa.", "8·10<sup>5</sup> Pa.", "9·10<sup>5</sup> Pa.", "10·10<sup>5</sup> Pa."], ans: 3 },
+        { id: 81, q: "Nén 10 lít khí ở 27°C xuống còn 4 lít, nhiệt độ tăng lên 60°C. Áp suất khí tăng lên bao nhiêu lần?", opts: ["2,17.", "3,51.", "2,22.", "2,78."], ans: 3 },
+        { id: 82, q: "Bình kín chứa 1 mol Nitơ ở 10<sup>5</sup> N/m<sup>2</sup>, 27°C. Nung đến 5·10<sup>5</sup> N/m<sup>2</sup>. Nhiệt độ khí sau đó là", opts: ["127°C.", "60°C.", "635°C.", "1227°C."], ans: 3 },
+        { id: 83, q: "Bình chứa khí ở 27°C và 40 atm. Tính nhiệt độ (K) khi áp suất giảm 10% (V = const).", opts: ["730 K.", "370 K.", "270 K.", "780 K."], ans: 2 },
+        { id: 84, q: "Bình thép 30 lít chứa H<sub>2</sub> ở 6 MPa, 37°C. Bơm bóng bay mỗi quả 1,5 lít ở 1,05·10<sup>5</sup> Pa và 12°C. Số quả bóng bơm được xấp xỉ", opts: ["525 quả.", "1050 quả.", "515 quả.", "1030 quả."], ans: 1 },
+        { id: 85, q: "Phương trình Clapeyron viết cho lượng khí lí tưởng có số mol n là", opts: ["pV = nRT.", "pV = MRT.", "pV = (n/M)RT.", "pV = mRT."], ans: 0 },
+        { id: 86, q: "Khối lượng mol của Heli là 4 g/mol, R = 0,082 atm·l/(mol·K). Ở điều kiện tiêu chuẩn (0°C, 1 atm), khối lượng riêng của khí này xấp xỉ bằng", opts: ["0,18 g/lít.", "18 g/lít.", "18 kg/m<sup>3</sup>.", "18 g/m<sup>3</sup>."], ans: 0 },
+        { id: 87, q: "Bình chứa khí oxi 10 lít ở 250 kPa và 27°C. Khối lượng khí oxi trong bình xấp xỉ là", opts: ["32,1 g.", "25,8 g.", "12,6 g.", "22,4 g."], ans: 0 },
+        { id: 88, q: "Khí hiđrô đựng trong bình 4 lít ở 3 atm, 27°C. Đun nóng đến 127°C, bình hở nên thoát ra một nửa lượng khí. Áp suất khí trong bình bây giờ bằng", opts: ["8 atm.", "4 atm.", "2 atm.", "6 atm."], ans: 2 },
+        { id: 89, q: "Mật độ phân tử được xác định bởi hệ thức:", opts: ["m/V.", "V/m.", "V/N.", "N/V."], ans: 3 },
+        { id: 90, q: "Gọi p là áp suất, μ là mật độ phân tử, m là khối lượng một phân tử, v<sup>2</sup> trung bình bình phương tốc độ. Hệ thức đúng:", opts: ["p = (2/3)μmv<sup>2</sup>.", "p = 3μmv<sup>2</sup>.", "p = (1/3)μmv<sup>2</sup>.", "p = (3/2)μmv<sup>2</sup>."], ans: 2 },
+        { id: 91, q: "Động năng tịnh tiến trung bình của phân tử khí được xác định bởi công thức", opts: ["E<sub>đ</sub> = (3/2)kT.", "E<sub>đ</sub> = (2/3)kT.", "E<sub>đ</sub> = (3/2)kT<sup>2</sup>.", "E<sub>đ</sub> = (2/3)kT<sup>2</sup>."], ans: 0 },
+        { id: 92, q: "Sắp xếp giá trị căn quân phương tốc độ của phân tử N<sub>2</sub>, O<sub>2</sub>, CO<sub>2</sub> trong không khí theo thứ tự tăng dần là:", opts: ["O<sub>2</sub>; CO<sub>2</sub>; N<sub>2</sub>.", "CO<sub>2</sub>; O<sub>2</sub>; N<sub>2</sub>.", "N<sub>2</sub>; O<sub>2</sub>; CO<sub>2</sub>.", "CO<sub>2</sub>; N<sub>2</sub>; O<sub>2</sub>."], ans: 1 },
+        { id: 93, q: "Theo Thuyết động học phân tử chất khí, đại lượng nào tỉ lệ thuận với nhiệt độ tuyệt đối?", opts: ["Áp suất.", "Thể tích.", "Lực tương tác giữa các phân tử.", "Động năng tịnh tiến trung bình của phân tử khí."], ans: 3 },
+        { id: 94, q: "Hai bình chứa hai loại khí lý tưởng khác nhau (A và B) có cùng nhiệt độ tuyệt đối, so sánh đúng là:", opts: ["Động năng tịnh tiến trung bình phân tử A bằng phân tử B.", "Cùng áp suất.", "Cùng khối lượng riêng.", "Cùng tốc độ trung bình."], ans: 0 },
+        { id: 95, q: "Heli ở 300 K có động năng tịnh tiến trung bình E<sub>đ</sub>. Nếu tăng lên 600 K, động năng tịnh tiến trung bình là", opts: ["E<sub>đ</sub>.", "2E<sub>đ</sub>.", "4E<sub>đ</sub>.", "E<sub>đ</sub>/2."], ans: 1 },
+        { id: 96, q: "Nếu tốc độ chuyển động nhiệt trung bình của phân tử khí tăng gấp 2 lần thì nhiệt độ của khối khí sẽ", opts: ["tăng 2 lần.", "tăng 4 lần.", "không đổi.", "giảm 2 lần."], ans: 1 },
+        { id: 97, q: "Động năng trung bình của các phân tử cấu tạo nên vật càng lớn thì", opts: ["thể tích càng bé.", "thể tích càng lớn.", "nhiệt độ của vật càng thấp.", "nhiệt độ của vật càng cao."], ans: 3 },
+        { id: 98, q: "Căn bậc hai của trung bình bình phương tốc độ phân tử là v. Nếu nhiệt độ tăng gấp đôi thì giá trị này là", opts: ["v.", "√(2v).", "2v.", "v√2."], ans: 3 },
+        { id: 99, q: "Bình chứa khí nitơ ở 27°C, k = 1,38·10<sup>−23</sup> J/K. Động năng tịnh tiến trung bình một phân tử là", opts: ["6,21·10<sup>−21</sup> J.", "2,1·10<sup>−21</sup> J.", "5,59·10<sup>−22</sup> J.", "6,21·10<sup>−20</sup> J."], ans: 0 },
+        { id: 100, q: "Khí heli có động năng tịnh tiến trung bình 0,1 eV (1 eV = 1,6·10<sup>−19</sup> J), k = 1,38·10<sup>−23</sup> J/K. Nhiệt độ của khối khí xấp xỉ là", opts: ["500°C.", "500 K.", "737 K.", "773°C."], ans: 1 }
+      ];
+
+      var PART2 = [
+        { id: 1, stem: "Sự sôi ở áp suất chuẩn:", items: [
+          { k: "A", t: "Nước sôi ở nhiệt độ 100°C. Nhiệt độ này gọi là nhiệt độ sôi của nước.", a: true },
+          { k: "B", t: "Trong suốt thời gian sôi, nhiệt độ của nước không thay đổi.", a: true },
+          { k: "C", t: "Trong suốt thời gian sôi, nhiệt độ của nước tăng dần.", a: false },
+          { k: "D", t: "Suốt thời gian sôi, nước chỉ bay hơi trên mặt thoáng.", a: false }
+        ]},
+        { id: 2, stem: "Cấu tạo chất:", items: [
+          { k: "A", t: "Các chất được cấu tạo từ các hạt riêng gọi là nguyên tử, phân tử.", a: true },
+          { k: "B", t: "Các nguyên tử, phân tử đứng sát nhau và giữa chúng không có khoảng cách.", a: false },
+          { k: "C", t: "Lực tương tác giữa các phân tử ở thể rắn lớn hơn ở thể lỏng và thể khí.", a: true },
+          { k: "D", t: "Các nguyên tử, phân tử chất lỏng dao động xung quanh các vị trí cân bằng không cố định.", a: true }
+        ]},
+        { id: 3, stem: "Dùng tay ấn mạnh và nhanh pit-tông, đồng thời nung nóng khí bằng ngọn lửa đèn cồn:", items: [
+          { k: "A", t: "Công A &gt; 0 vì khí bị nén (khí nhận công).", a: true },
+          { k: "B", t: "Nhiệt lượng Q &lt; 0 vì khí bị nung nóng (khí nhận nhiệt).", a: false },
+          { k: "C", t: "Nội năng của khí tăng, ΔU &gt; 0.", a: true },
+          { k: "D", t: "Áp suất khí giảm.", a: false }
+        ]},
+        { id: 4, stem: "Một ấm điện 1000 W chứa 300 g nước ở 20°C (c = 4,2·10<sup>3</sup> J/(kg·K), L = 2,26·10<sup>6</sup> J/kg):", items: [
+          { k: "A", t: "Nhiệt lượng làm nóng 300 g nước từ 20°C đến 100°C là 100 800 J.", a: true },
+          { k: "B", t: "Nhiệt lượng từ 20°C đến hóa hơi hoàn toàn ở 100°C là 10<sup>6</sup> J.", a: false },
+          { k: "C", t: "Thời gian đun nước đạt nhiệt độ sôi là 100,8 phút.", a: false },
+          { k: "D", t: "Đun sôi thêm 226 s, khối lượng nước còn lại xấp xỉ 100 g.", a: false }
+        ]},
+        { id: 5, stem: "Quả cầu nhôm 0,105 kg ở 142°C thả vào nước 20°C, cân bằng nhiệt ở 42°C (c<sub>nhôm</sub> = 880, c<sub>nước</sub> = 4200 J/(kg·K)):", items: [
+          { k: "A", t: "Quả cầu bằng nhôm tỏa nhiệt lượng.", a: true },
+          { k: "B", t: "Nhiệt lượng của quả cầu tỏa ra là 9340 J.", a: false },
+          { k: "C", t: "Khối lượng của nước là 100 g.", a: true },
+          { k: "D", t: "Nhiệt lượng nước thu vào là 9240 J.", a: true }
+        ]},
+        { id: 6, stem: "Khối khí lý tưởng biến đổi đẳng nhiệt từ V<sub>1</sub> = 2,4 lít đến V<sub>2</sub> = 7,2 lít, áp suất cuối 1,2 atm:", items: [
+          { k: "A", t: "Quá trình biến đổi từ trạng thái 1 đến trạng thái 2 là quá trình đẳng nhiệt.", a: true },
+          { k: "B", t: "Thể tích khối khí ở trạng thái 2 là 7,2 lít.", a: true },
+          { k: "C", t: "Áp suất của khối khí ở trạng thái 1 là 2,6 atm.", a: false },
+          { k: "D", t: "Đường đẳng nhiệt trong hệ (p, V) là đoạn thẳng song song trục Op.", a: false }
+        ]},
+        { id: 7, stem: "Thí nghiệm đo nhiệt nóng chảy riêng nước đá gồm 2 giai đoạn (1: chưa cấp điện đo m<sub>1</sub>, t<sub>1</sub>; 2: cấp điện đo m<sub>2</sub>, t<sub>2</sub>):", items: [
+          { k: "A", t: "Ở Giai đoạn 1, nước đá tan do nhận nhiệt lượng từ môi trường.", a: true },
+          { k: "B", t: "Ở Giai đoạn 2, nước đá tan do nhận nhiệt lượng từ dây điện trở và từ môi trường.", a: true },
+          { k: "C", t: "Nếu t<sub>2</sub> = t<sub>1</sub> thì có thể coi khối lượng nước đá tan do dây điện trở là m = m<sub>2</sub> − m<sub>1</sub>.", a: true },
+          { k: "D", t: "Phương án này giúp giảm ảnh hưởng của sự trao đổi nhiệt với môi trường.", a: true }
+        ]},
+        { id: 8, stem: "Xilanh có khí 240 cm<sup>3</sup>, diện tích pit-tông 24 cm<sup>2</sup>, áp suất bằng áp suất ngoài 100 kPa (đẳng nhiệt):", items: [
+          { k: "A", t: "Khi pit-tông dịch chuyển sang trái 1 cm, thể tích tăng thêm 216 cm<sup>3</sup>.", a: false },
+          { k: "B", t: "Khi pit-tông dịch chuyển sang phải 3 cm thì thể tích khí tăng thêm 10%.", a: false },
+          { k: "C", t: "Cần một lực 26,7 N để dịch chuyển pit-tông sang trái 1 cm.", a: true },
+          { k: "D", t: "Áp suất giảm một lượng 9,1 kPa khi dịch chuyển pit-tông sang phải 1 cm.", a: true }
+        ]},
+        { id: 9, stem: "Khí lí tưởng (1) p<sub>1</sub> = 1 atm, V<sub>1</sub> = 4 l, T<sub>1</sub> = 300 K → đẳng áp (2) T<sub>2</sub> = 600 K → đẳng nhiệt (3) V<sub>3</sub> = 2 l:", items: [
+          { k: "A", t: "Áp suất của khối khí tại trạng thái (2) là 2 atm.", a: false },
+          { k: "B", t: "Thể tích của khối khí tại trạng thái (2) là 8 lít.", a: true },
+          { k: "C", t: "Áp suất của khối khí tại trạng thái (3) là 4 atm.", a: true },
+          { k: "D", t: "Đồ thị trong hệ (p, V) từ (1)→(2) là đoạn thẳng đi qua gốc tọa độ, (2)→(3) là cung hypebol.", a: false }
+        ]},
+        { id: 10, stem: "Khí ở (1): p<sub>1</sub> = 3·10<sup>3</sup> Pa, V<sub>1</sub> = 0,005 m<sup>3</sup>, t<sub>1</sub> = 27°C → nung đẳng áp đến t<sub>2</sub> = 177°C:", items: [
+          { k: "A", t: "Áp suất của khí tại trạng thái (2) bằng áp suất tại trạng thái (1).", a: true },
+          { k: "B", t: "Thể tích của khí ở trạng thái (2) bằng 7,5 lít.", a: true },
+          { k: "C", t: "Công mà khối khí thực hiện được có độ lớn bằng 7,5 J.", a: true },
+          { k: "D", t: "Nếu nhiệt lượng khí nhận được là 20 J thì độ biến thiên nội năng là 27,5 J.", a: false }
+        ]},
+        { id: 11, stem: "Biến đổi đẳng tích từ (1) T<sub>1</sub> = 400 K, p<sub>1</sub> = 2,4 atm đến (2) T<sub>2</sub> = 800 K:", items: [
+          { k: "A", t: "Áp suất của khối khí ở trạng thái (2) là 4,8 atm.", a: true },
+          { k: "B", t: "Đồ thị trong hệ (p, T) là đoạn thẳng kéo dài qua gốc tọa độ.", a: true },
+          { k: "C", t: "Đồ thị trong hệ (V, T) là đường thẳng vuông góc với trục OT.", a: false },
+          { k: "D", t: "Công của khối khí thực hiện trong quá trình đẳng tích bằng 0.", a: true }
+        ]},
+        { id: 12, stem: "Bình thép kín chứa 1 mol N<sub>2</sub>, áp suất 10<sup>5</sup> Pa, nhiệt độ 27°C:", items: [
+          { k: "A", t: "Khi nung bình thì quá trình biến đổi là quá trình đẳng tích.", a: true },
+          { k: "B", t: "Thể tích của bình xấp xỉ bằng 25 lít.", a: true },
+          { k: "C", t: "Nung đến áp suất 5·10<sup>5</sup> Pa thì nhiệt độ khối khí là 135°C.", a: false },
+          { k: "D", t: "Khí thoát ra còn áp suất 4·10<sup>5</sup> Pa (giữ nguyên nhiệt độ) thì đã thoát 0,2 mol.", a: true }
+        ]},
+        { id: 13, stem: "Đồ thị biến đổi đẳng tích từ (1) p = 3 atm, T = 900 K → (2) p = 1 atm, T<sub>2</sub>:", items: [
+          { k: "A", t: "Khối lượng riêng ở trạng thái (2) nhỏ hơn ba lần so với trạng thái (1).", a: false },
+          { k: "B", t: "Thể tích khí ở trạng thái (1) gấp 3 lần thể tích ở trạng thái (2).", a: false },
+          { k: "C", t: "Nhiệt độ của khí ở trạng thái (2) là 27°C.", a: true },
+          { k: "D", t: "Đồ thị cho biết áp suất p tỉ lệ thuận với nhiệt độ Celsius.", a: false }
+        ]},
+        { id: 14, stem: "Bọt khí nổi từ đáy giếng sâu h = 6 m lên mặt nước (p<sub>0</sub> = 1,013·10<sup>5</sup> Pa, ρ = 1003 kg/m<sup>3</sup>, g = 9,81 m/s<sup>2</sup>):", items: [
+          { k: "A", t: "Khi lên tới mặt nước, thể tích của bọt khí tăng lên.", a: true },
+          { k: "B", t: "Áp suất bọt khí ở độ sâu 6 m là ρgh = 59 036,58 Pa.", a: false },
+          { k: "C", t: "Thể tích bọt khí khi tới mặt nước gấp khoảng 1,583 lần lúc ở đáy giếng.", a: true },
+          { k: "D", t: "Bán kính bọt khí khi tới mặt nước gấp khoảng 2,5 lần lúc ở đáy giếng.", a: false }
+        ]},
+        { id: 15, stem: "Định luật Charles và phương trình trạng thái:", items: [
+          { k: "A", t: "Định luật Charles là định luật thu được từ kết quả thực nghiệm về chất khí.", a: true },
+          { k: "B", t: "Đường biểu diễn đẳng áp trong hệ (V−T) là đường thẳng kéo dài qua gốc tọa độ.", a: true },
+          { k: "C", t: "Trong quá trình đẳng áp, thể tích tỉ lệ nghịch với nhiệt độ (K).", a: false },
+          { k: "D", t: "Phương trình trạng thái thể hiện mối liên hệ giữa nhiệt độ, khối lượng và áp suất.", a: false }
+        ]},
+        { id: 16, stem: "Đồ thị chuyển thể rắn kết tinh sang lỏng (nhiệt độ nóng chảy 232°C):", items: [
+          { k: "A", t: "Giai đoạn AB: thể rắn, nhiệt độ tăng.", a: true },
+          { k: "B", t: "Giai đoạn BC: thể rắn chuyển sang thể lỏng, nhiệt độ thay đổi.", a: false },
+          { k: "C", t: "Giai đoạn CD: thể lỏng, nhiệt độ tăng.", a: true },
+          { k: "D", t: "Chất rắn kết tinh có nhiệt độ nóng chảy là 232°C.", a: true }
+        ]}
+      ];
+
+      var PART3 = [
+        { id: 1, q: "Nếu động năng trung bình của mỗi phân tử khí trong bình kín là 6,83·10<sup>−21</sup> J thì nhiệt độ (K) của khí là bao nhiêu? Cho k = 1,38·10<sup>−23</sup> J/K (làm tròn số nguyên).", ans: "330" },
+        { id: 2, q: "Tính tốc độ căn quân phương (m/s) của phân tử khí Helium ở 27°C. Cho M = 4 g/mol, R = 8,31 J/(mol·K) (làm tròn hàng đơn vị).", ans: "1367" },
+        { id: 3, q: "Bình kín dung tích 5 lít chứa 2 g khí hiđrô ở áp suất 3·10<sup>5</sup> Pa. Tính tốc độ căn quân phương (m/s) của phân tử khí (làm tròn số nguyên).", ans: "1500" },
+        { id: 4, q: "Bình thép chứa khí ở 77°C dưới áp suất 6,3·10<sup>5</sup> Pa. Làm lạnh tới −23°C thì áp suất bằng x·10<sup>5</sup> Pa. Giá trị của x là?", ans: "4.5" },
+        { id: 5, q: "Đun nóng đẳng tích một lượng khí tăng thêm 80°C thì áp suất tăng thêm 25%. Nhiệt độ ban đầu bằng bao nhiêu °C?", ans: "47" },
+        { id: 6, q: "Một khối khí biến đổi đẳng nhiệt từ p<sub>1</sub> = 6·10<sup>5</sup> Pa, V<sub>1</sub> = 2 lít đến p<sub>2</sub> = 2·10<sup>5</sup> Pa. Tính V<sub>2</sub> theo đơn vị cm<sup>3</sup>?", ans: "6000" },
+        { id: 7, q: "Khí lí tưởng ở 27°C nén đẳng nhiệt từ V<sub>1</sub> về V<sub>2</sub> thì p<sub>2</sub> = 2,5p<sub>1</sub>, sau đó dãn đẳng áp về V<sub>1</sub>. Tìm nhiệt độ cuối cùng (°C).", ans: "477" },
+        { id: 8, q: "Khí lí tưởng tăng nhiệt độ từ 217°C đến 480°C, thể tích giảm từ 300 dm<sup>3</sup> xuống 180 dm<sup>3</sup>. Áp suất cuối là 2,75 atm. Tính áp suất ban đầu (atm).", ans: "1.07" },
+        { id: 9, q: "Máy nén khí ở 1 atm, mỗi lần nén 2 lít ở 30°C vào bình 500 lít (ban đầu có khí 1 atm, 30°C). Sau 500 lần nén, nhiệt độ là 44°C. Áp suất trong bình là bao nhiêu atm?", ans: "3.14" },
+        { id: 10, q: "Bình chứa oxygen 12 lít ở 150 kPa và 25°C. Tính khối lượng oxygen (g, M = 32 g/mol, 3 chữ số có nghĩa).", ans: "23.3" },
+        { id: 11, q: "Một lượng khí ở 2 atm, 27°C, thể tích 2 lít, nung đẳng áp lên 2,4 lít. Nhiệt độ lúc đó bằng bao nhiêu °C?", ans: "87" },
+        { id: 12, q: "Quá trình đẳng áp, thể tích tăng thêm 10% khi nhiệt độ tăng tới 47°C. Nhiệt độ ban đầu là bao nhiêu Kelvin?", ans: "291" },
+        { id: 13, q: "Áp kế gồm bình cầu 270 cm<sup>3</sup> gắn ống nhỏ tiết diện 0,1 cm<sup>2</sup>. Ở 0°C giọt Hg cách A 30 cm. Khi nung đến 10°C giọt Hg di chuyển bao nhiêu cm?", ans: "100" },
+        { id: 14, q: "Nén khí đẳng nhiệt từ 9 lít đến 6 lít thì áp suất thay đổi 40 kPa. Áp suất ban đầu là bao nhiêu kPa?", ans: "80" },
+        { id: 15, q: "Bọt khí 1,5 cm<sup>3</sup> từ tàu ngầm ở độ sâu 100 m (ρ = 10<sup>3</sup> kg/m<sup>3</sup>, p<sub>0</sub> = 10<sup>5</sup> Pa, g = 10 m/s<sup>2</sup>). Lên mặt nước thể tích bằng bao nhiêu cm<sup>3</sup>?", ans: "16.5" },
+        { id: 16, q: "Một vật có nhiệt độ 41°C. Nhiệt độ theo thang Fahrenheit là bao nhiêu °F?", ans: "106" },
+        { id: 17, q: "Nhà máy luyện 35 tấn thép, λ = 2,77·10<sup>5</sup> J/kg. Tính nhiệt lượng cần cung cấp để làm nóng chảy (MJ).", ans: "9695" },
+        { id: 18, q: "Khay sắt 1,2 kg đun bằng máy sưởi 500 W trong 4 phút, tăng từ 22°C đến 45°C. Tính nhiệt dung riêng của sắt (J/(kg·K)).", ans: "4348" },
+        { id: 19, q: "0,01 kg hơi nước ở 100°C ngưng tụ vào 0,2 kg nước ở 9,5°C, nhiệt độ cuối 40°C (c = 4180 J/(kg·K)). Nhiệt hóa hơi bằng x·10<sup>6</sup> J/kg. Tìm x.", ans: "2.3" },
+        { id: 20, q: "Bình đun nước nóng 9,0 kW, lưu lượng 0,59 kg/s, nhiệt độ vào 15°C (c = 4180 J/(kg·K)). Tính nhiệt độ nước ra (°C).", ans: "18.6" },
+        { id: 21, q: "Thực hiện công 200 J nén khí trong xilanh, khí truyền ra môi trường nhiệt lượng 40 J. Độ biến thiên nội năng là bao nhiêu Jun?", ans: "160" },
+        { id: 22, q: "Truyền 3 kJ cho khối khí ở áp suất không đổi 2,4·10<sup>5</sup> Pa, thể tích tăng thêm 5 lít. Độ biến thiên nội năng là bao nhiêu Jun?", ans: "1800" },
+        { id: 23, q: "Bình chứa 0,5 kg nước ở 3°C, nội năng tăng thêm 21 kJ (c = 4180 J/(kg·K)). Nhiệt độ nước sau khi đun là bao nhiêu °C?", ans: "13" },
+        { id: 24, q: "Nhúng dao thép 1,1 kg ở 850°C vào bể 200 lít nước ở 27°C (c<sub>thép</sub> = 460, c<sub>nước</sub> = 4180). Tìm nhiệt độ cân bằng (°C).", ans: "27.5" },
+        { id: 25, q: "Cho λ<sub>đá</sub> = 3,34·10<sup>5</sup> J/kg và L<sub>nước</sub> = 2,3·10<sup>6</sup> J/kg. Năng lượng hóa hơi 1 kg nước làm nóng chảy bao nhiêu kg nước đá?", ans: "6.9" },
+        { id: 26, q: "Lò đúc thép hiệu suất 60% đốt 200 kg than (q = 29·10<sup>6</sup> J/kg). Thép từ 20°C đến nóng chảy 1400°C (c = 460, λ = 83,7·10<sup>3</sup>). Tìm khối lượng thép (kg).", ans: "4843" },
+        { id: 27, q: "Thùng 20 lít nước ở 20°C đun lên 70°C bằng thiết bị 2,5 kW, hiệu suất 80% (c = 4186). Thời gian đun là bao nhiêu giây?", ans: "2093" },
+        { id: 28, q: "Khí trong chai lúc chưa hơ có p<sub>1</sub> = 10<sup>5</sup> Pa, t<sub>1</sub> = 7°C. Để nút bật ra cần chênh lệch áp suất 0,6·10<sup>5</sup> Pa. Cần đun đến ít nhất bao nhiêu Kelvin?", ans: "448" },
+        { id: 29, q: "Khi nén khí đẳng áp trong xilanh, nội năng giảm 50 J và khí tỏa nhiệt lượng 80 J. Giá trị công (lấy số dương) là bao nhiêu Jun?", ans: "30" }
+      ];
+
+      // ===================== TRẠNG THÁI & LƯU TRỮ =====================
+      var STORAGE_KEY = 'thpt_cuchi_vl12_hk1_v2';
+      var state = {
+        tab: 'p1',
+        idx: { p1: 0, p2: 0, p3: 0, wrong: 0 },
+        p1: {}, // { [id]: { status: 'unseen'|'ok'|'warn'|'err', wrongOpts: [], everWrong: false } }
+        p2: {}, // { [id]: { subs: { A: {status, wrongVal} }, everWrong: false } }
+        p3: {}  // { [id]: { status: 'unseen'|'ok'|'warn'|'err', input: '', everWrong: false } }
+      };
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              if (parsed.tab) state.tab = parsed.tab;
+              if (parsed.idx) state.idx = parsed.idx;
+              if (parsed.p1) state.p1 = parsed.p1;
+              if (parsed.p2) state.p2 = parsed.p2;
+              if (parsed.p3) state.p3 = parsed.p3;
+            }
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function getWrongList() {
+        var list = [];
+        for (var i = 0; i < PART1.length; i++) {
+          if (state.p1[PART1[i].id] && state.p1[PART1[i].id].everWrong) {
+            list.push({ part: 'p1', data: PART1[i] });
+          }
+        }
+        for (var j = 0; j < PART2.length; j++) {
+          if (state.p2[PART2[j].id] && state.p2[PART2[j].id].everWrong) {
+            list.push({ part: 'p2', data: PART2[j] });
+          }
+        }
+        for (var k = 0; k < PART3.length; k++) {
+          if (state.p3[PART3[k].id] && state.p3[PART3[k].id].everWrong) {
+            list.push({ part: 'p3', data: PART3[k] });
+          }
+        }
+        return list;
+      }
+
+      function getCurrentList() {
+        if (state.tab === 'p1') return PART1;
+        if (state.tab === 'p2') return PART2;
+        if (state.tab === 'p3') return PART3;
+        return getWrongList();
+      }
+
+      function getP2Status(id) {
+        var entry = state.p2[id];
+        if (!entry || !entry.subs) return 'unseen';
+        var keys = ['A', 'B', 'C', 'D'];
+        var hasErr = false;
+        var doneCount = 0;
+        for (var i = 0; i < keys.length; i++) {
+          var sub = entry.subs[keys[i]];
+          if (sub) {
+            if (sub.status === 'err') hasErr = true;
+            if (sub.status === 'ok' || sub.status === 'warn') doneCount++;
+          }
+        }
+        if (hasErr) return 'err';
+        if (doneCount === 4) return entry.everWrong ? 'warn' : 'ok';
+        return 'unseen';
+      }
+
+      // ===================== HIỂN THỊ =====================
+      function setFeedback(type, msg) {
+        var box = document.getElementById('feedback-box');
+        var txt = document.getElementById('feedback-text');
+        box.className = 'feedback show ' + type;
+        txt.textContent = msg;
+      }
+
+      function clearFeedback() {
+        var box = document.getElementById('feedback-box');
+        box.className = 'feedback';
+      }
+
+      function updateSidebarStats() {
+        var done = 0;
+        var first = 0;
+        var wrongCount = getWrongList().length;
+
+        PART1.forEach(function (q) {
+          var s = state.p1[q.id];
+          if (s && (s.status === 'ok' || s.status === 'warn')) done++;
+          if (s && s.status === 'ok') first++;
+        });
+        PART2.forEach(function (q) {
+          var st = getP2Status(q.id);
+          if (st === 'ok' || st === 'warn') done++;
+          if (st === 'ok') first++;
+        });
+        PART3.forEach(function (q) {
+          var s = state.p3[q.id];
+          if (s && (s.status === 'ok' || s.status === 'warn')) done++;
+          if (s && s.status === 'ok') first++;
+        });
+
+        document.getElementById('stat-done').textContent = done + ' / 145';
+        document.getElementById('stat-first').textContent = String(first);
+        document.getElementById('stat-wrong').textContent = String(wrongCount);
+        document.getElementById('tab-wrong-label').textContent = 'Ôn câu hay sai (' + wrongCount + ')';
+
+        var tabs = document.querySelectorAll('.tab-btn');
+        for (var i = 0; i < tabs.length; i++) {
+          if (tabs[i].getAttribute('data-tab') === state.tab) {
+            tabs[i].classList.add('active');
+          } else {
+            tabs[i].classList.remove('active');
+          }
+        }
+      }
+
+      function renderMap() {
+        var mapEl = document.getElementById('question-map');
+        var list = getCurrentList();
+        var curIdx = state.idx[state.tab] || 0;
+        mapEl.innerHTML = '';
+
+        if (list.length === 0) {
+          mapEl.innerHTML = '<div style="grid-column:1/-1;font-size:0.82rem;color:#6B7280;text-align:center;padding:0.75rem 0;">Chưa có câu nào.</div>';
+          return;
+        }
+
+        list.forEach(function (item, idx) {
+          var part = state.tab === 'wrong' ? item.part : state.tab;
+          var q = state.tab === 'wrong' ? item.data : item;
+          var st = 'unseen';
+          if (part === 'p1') st = state.p1[q.id] ? state.p1[q.id].status : 'unseen';
+          else if (part === 'p2') st = getP2Status(q.id);
+          else st = state.p3[q.id] ? state.p3[q.id].status : 'unseen';
+
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'map-btn' + (st !== 'unseen' ? ' st-' + st : '') + (idx === curIdx ? ' active' : '');
+          btn.textContent = state.tab === 'wrong' ? part.toUpperCase() + '.' + q.id : String(q.id);
+          btn.addEventListener('click', function () {
+            state.idx[state.tab] = idx;
+            saveState();
+            render();
+          });
+          mapEl.appendChild(btn);
+        });
+      }
+
+      function renderQuestion() {
+        var list = getCurrentList();
+        var area = document.getElementById('question-area');
+        var metaPart = document.getElementById('meta-part');
+        var metaCounter = document.getElementById('meta-counter');
+        var btnPrev = document.getElementById('btn-prev');
+        var btnNext = document.getElementById('btn-next');
+        var btnShowAns = document.getElementById('btn-show-ans');
+
+        clearFeedback();
+
+        if (list.length === 0) {
+          metaPart.textContent = 'Ôn câu hay sai';
+          metaCounter.textContent = '0 / 0';
+          btnPrev.disabled = true;
+          btnNext.disabled = true;
+          btnShowAns.style.visibility = 'hidden';
+          area.innerHTML = '<div class="empty-state"><h3>Chưa có câu nào cần ôn lại</h3><p>Các câu trả lời sai ở lần đầu sẽ tự động được ghi nhận tại đây.</p></div>';
+          return;
+        }
+
+        btnShowAns.style.visibility = 'visible';
+        if (state.idx[state.tab] >= list.length) state.idx[state.tab] = list.length - 1;
+        if (state.idx[state.tab] < 0) state.idx[state.tab] = 0;
+
+        var idx = state.idx[state.tab];
+        var item = list[idx];
+        var part = state.tab === 'wrong' ? item.part : state.tab;
+        var q = state.tab === 'wrong' ? item.data : item;
+
+        metaPart.textContent = part === 'p1' ? 'Phần I: Trắc nghiệm' : part === 'p2' ? 'Phần II: Đúng / Sai' : 'Phần III: Trả lời ngắn';
+        metaCounter.textContent = 'Câu ' + (idx + 1) + ' / ' + list.length + (state.tab === 'wrong' ? ' (Gốc: Câu ' + q.id + ')' : '');
+        btnPrev.disabled = idx === 0;
+        btnNext.disabled = idx === list.length - 1;
+
+        if (part === 'p1') renderP1(q, area);
+        else if (part === 'p2') renderP2(q, area);
+        else renderP3(q, area);
+      }
+
+      function renderP1(q, area) {
+        if (!state.p1[q.id]) {
+          state.p1[q.id] = { status: 'unseen', wrongOpts: [], everWrong: false };
+        }
+        var st = state.p1[q.id];
+        var keys = ['A', 'B', 'C', 'D'];
+        var html = '<div class="q-stem"><strong>Câu ' + q.id + '.</strong> ' + q.q + '</div><div class="options-list">';
+
+        q.opts.forEach(function (optText, i) {
+          var isWrong = st.wrongOpts.indexOf(i) !== -1;
+          var isCorrect = (st.status === 'ok' || st.status === 'warn') && i === q.ans;
+          var cls = 'opt-btn' + (isWrong ? ' wrong' : '') + (isCorrect ? ' correct' : '');
+          var disabled = (isWrong || st.status === 'ok' || st.status === 'warn') ? ' disabled' : '';
+          html += '<button type="button" class="' + cls + '" data-opt="' + i + '"' + disabled + '>' +
+            '<span class="opt-key">' + keys[i] + '.</span>' +
+            '<span>' + optText + '</span></button>';
+        });
+        html += '</div>';
+        area.innerHTML = html;
+
+        if (st.status === 'ok') setFeedback('ok', 'Chính xác.');
+        else if (st.status === 'warn') setFeedback('warn', 'Chính xác (đã chọn lại). Câu này đã được lưu vào mục Ôn câu hay sai.');
+        else if (st.status === 'err') setFeedback('err', 'Chưa chính xác. Vui lòng chọn lại.');
+
+        var btns = area.querySelectorAll('.opt-btn');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].addEventListener('click', function () {
+            if (st.status === 'ok' || st.status === 'warn') return;
+            var chosen = parseInt(this.getAttribute('data-opt'), 10);
+            if (chosen === q.ans) {
+              st.status = st.everWrong ? 'warn' : 'ok';
+            } else {
+              if (st.wrongOpts.indexOf(chosen) === -1) st.wrongOpts.push(chosen);
+              st.everWrong = true;
+              st.status = 'err';
+            }
+            saveState();
+            render();
+          });
+        }
+      }
+
+      function renderP2(q, area) {
+        if (!state.p2[q.id]) {
+          state.p2[q.id] = { subs: {}, everWrong: false };
+        }
+        var st = state.p2[q.id];
+        var html = '<div class="q-stem"><strong>Câu ' + q.id + '.</strong> ' + q.stem + '</div><div class="tf-table">';
+
+        q.items.forEach(function (subItem) {
+          var sub = st.subs[subItem.k] || { status: 'unseen', wrongVal: null };
+          var isDone = sub.status === 'ok' || sub.status === 'warn';
+          var rowCls = 'tf-row' + (isDone ? ' row-ok' : (sub.status === 'err' ? ' row-err' : ''));
+          var tCls = 'tf-btn' + (isDone && subItem.a === true ? ' selected-ok' : (sub.wrongVal === true ? ' selected-err' : ''));
+          var fCls = 'tf-btn' + (isDone && subItem.a === false ? ' selected-ok' : (sub.wrongVal === false ? ' selected-err' : ''));
+          var tDis = (isDone || sub.wrongVal === true) ? ' disabled' : '';
+          var fDis = (isDone || sub.wrongVal === false) ? ' disabled' : '';
+
+          html += '<div class="' + rowCls + '">' +
+            '<div class="tf-text"><strong>' + subItem.k + '.</strong> ' + subItem.t +
+            (sub.status === 'err' ? '<div class="tf-msg">Chưa chính xác, vui lòng chọn lại.</div>' : '') +
+            '</div>' +
+            '<div class="tf-actions">' +
+              '<button type="button" class="' + tCls + '" data-k="' + subItem.k + '" data-v="true"' + tDis + '>Đúng</button>' +
+              '<button type="button" class="' + fCls + '" data-k="' + subItem.k + '" data-v="false"' + fDis + '>Sai</button>' +
+            '</div></div>';
+        });
+        html += '</div>';
+        area.innerHTML = html;
+
+        var full = getP2Status(q.id);
+        if (full === 'ok') setFeedback('ok', 'Chính xác cả 4 ý.');
+        else if (full === 'warn') setFeedback('warn', 'Đã hoàn thành cả 4 ý sau khi chọn lại.');
+        else if (full === 'err') setFeedback('err', 'Chưa chính xác, vui lòng chọn lại ý bị đánh dấu.');
+
+        var btns = area.querySelectorAll('.tf-btn');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].addEventListener('click', function () {
+            var k = this.getAttribute('data-k');
+            var val = this.getAttribute('data-v') === 'true';
+            var target = null;
+            for (var j = 0; j < q.items.length; j++) {
+              if (q.items[j].k === k) { target = q.items[j]; break; }
+            }
+            if (!target) return;
+            if (!st.subs[k]) st.subs[k] = { status: 'unseen', wrongVal: null };
+
+            if (val === target.a) {
+              st.subs[k].status = st.subs[k].wrongVal !== null ? 'warn' : 'ok';
+            } else {
+              st.subs[k].status = 'err';
+              st.subs[k].wrongVal = val;
+              st.everWrong = true;
+            }
+            saveState();
+            render();
+          });
+        }
+      }
+
+      function renderP3(q, area) {
+        if (!state.p3[q.id]) {
+          state.p3[q.id] = { status: 'unseen', input: '', everWrong: false };
+        }
+        var st = state.p3[q.id];
+        area.innerHTML =
+          '<div class="q-stem"><strong>Câu ' + q.id + '.</strong> ' + q.q + '</div>' +
+          '<div class="sa-form">' +
+            '<input type="text" id="sa-input" class="sa-input" inputmode="decimal" placeholder="Nhập đáp án (ví dụ: 4.5 hoặc 4,5)" value="' + st.input.replace(/"/g, '&quot;') + '" />' +
+            '<button type="button" class="btn btn-primary" id="sa-check">Kiểm tra</button>' +
+            '<button type="button" class="btn" id="sa-clear">Xóa</button>' +
+          '</div>';
+
+        if (st.status === 'ok') setFeedback('ok', 'Chính xác. Đáp án: ' + q.ans);
+        else if (st.status === 'warn') setFeedback('warn', 'Chính xác (sau khi nhập lại). Đáp án: ' + q.ans);
+        else if (st.status === 'err') setFeedback('err', 'Chưa chính xác. Vui lòng nhập lại.');
+
+        var inputEl = document.getElementById('sa-input');
+        function checkAnswer() {
+          var raw = inputEl.value.trim().replace(',', '.');
+          if (!raw) return;
+          st.input = raw;
+          var uNum = parseFloat(raw);
+          var aNum = parseFloat(q.ans);
+          var matched = (!isNaN(uNum) && !isNaN(aNum) && Math.abs(uNum - aNum) <= 0.05) || raw === q.ans;
+          if (matched) {
+            st.status = st.everWrong ? 'warn' : 'ok';
+          } else {
+            st.everWrong = true;
+            st.status = 'err';
+          }
+          saveState();
+          render();
+        }
+
+        document.getElementById('sa-check').addEventListener('click', checkAnswer);
+        inputEl.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') checkAnswer();
+        });
+        document.getElementById('sa-clear').addEventListener('click', function () {
+          st.input = '';
+          st.status = 'unseen';
+          saveState();
+          render();
+          var el = document.getElementById('sa-input');
+          if (el) el.focus();
+        });
+      }
+
+      function retryCurrent() {
+        var list = getCurrentList();
+        if (!list.length) return;
+        var item = list[state.idx[state.tab]];
+        var part = state.tab === 'wrong' ? item.part : state.tab;
+        var q = state.tab === 'wrong' ? item.data : item;
+        if (part === 'p1') {
+          state.p1[q.id] = { status: 'unseen', wrongOpts: [], everWrong: Boolean(state.p1[q.id] && state.p1[q.id].everWrong) };
+        } else if (part === 'p2') {
+          state.p2[q.id] = { subs: {}, everWrong: Boolean(state.p2[q.id] && state.p2[q.id].everWrong) };
+        } else {
+          state.p3[q.id] = { status: 'unseen', input: '', everWrong: Boolean(state.p3[q.id] && state.p3[q.id].everWrong) };
+        }
+        saveState();
+        render();
+      }
+
+      function showAnswer() {
+        var list = getCurrentList();
+        if (!list.length) return;
+        var item = list[state.idx[state.tab]];
+        var part = state.tab === 'wrong' ? item.part : state.tab;
+        var q = state.tab === 'wrong' ? item.data : item;
+        if (part === 'p1') {
+          setFeedback('warn', 'Đáp án đúng: ' + ['A', 'B', 'C', 'D'][q.ans]);
+        } else if (part === 'p2') {
+          var s = q.items.map(function (x) { return x.k + ': ' + (x.a ? 'Đúng' : 'Sai'); }).join(' — ');
+          setFeedback('warn', 'Đáp án: ' + s);
+        } else {
+          setFeedback('warn', 'Đáp án đúng: ' + q.ans);
+        }
+      }
+
+      function render() {
+        updateSidebarStats();
+        renderMap();
+        renderQuestion();
+      }
+
+      // ===================== KHỞI TẠO =====================
+      document.addEventListener('DOMContentLoaded', function () {
+        loadState();
+
+        var tabs = document.querySelectorAll('.tab-btn');
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].addEventListener('click', function () {
+            state.tab = this.getAttribute('data-tab');
+            saveState();
+            render();
+          });
+        }
+
+        document.getElementById('btn-prev').addEventListener('click', function () {
+          if (state.idx[state.tab] > 0) {
+            state.idx[state.tab]--;
+            saveState();
+            render();
+          }
+        });
+
+        document.getElementById('btn-next').addEventListener('click', function () {
+          var list = getCurrentList();
+          if (state.idx[state.tab] < list.length - 1) {
+            state.idx[state.tab]++;
+            saveState();
+            render();
+          }
+        });
+
+        document.getElementById('btn-retry-inline').addEventListener('click', retryCurrent);
+        document.getElementById('btn-show-ans').addEventListener('click', showAnswer);
+
+        document.getElementById('btn-reset-all').addEventListener('click', function () {
+          state.p1 = {};
+          state.p2 = {};
+          state.p3 = {};
+          state.idx = { p1: 0, p2: 0, p3: 0, wrong: 0 };
+          saveState();
+          render();
+        });
+
+        render();
+      });
+    })();
+  </script>
+</body>
+</html>
